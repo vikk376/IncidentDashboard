@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Incident Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ Incident Insight Corner</h1>
+        </header>
+
+        <!-- Search and Upload Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-inputs">
+                    <input type="text" id="searchInput" placeholder="Search incident title..." class="search-input">
+                    
+                    <div class="date-range">
+                        <label for="startDate">From:</label>
+                        <input type="date" id="startDate" class="date-input">
+                        
+                        <label for="endDate">To:</label>
+                        <input type="date" id="endDate" class="date-input">
+                    </div>
+                    
+                    <button id="searchBtn" class="search-btn">🔍 Search</button>
+                </div>
+                
+                <div class="upload-container">
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" class="file-input">
+                    <button id="uploadBtn" class="upload-btn">📁 Upload CSV/Excel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container timeline-chart">
+                <h2>📊 Incidents Over Time</h2>
+                <canvas id="timelineChart"></canvas>
+                <div id="incidentTooltip" class="tooltip"></div>
+            </div>
+            
+            <div class="chart-container pie-chart">
+                <h2>🎯 IOC Types Distribution</h2>
+                <canvas id="iocPieChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Classification and Top Incidents Stats -->
+        <div class="stats-section">
+            <div class="stats-container">
+                <div class="classification-stats">
+                    <h2>📈 Classification Distribution</h2>
+                    <canvas id="classificationPieChart"></canvas>
+                </div>
+                
+                <div class="top-incidents-chart">
+                    <h2>🔥 Top Incidents</h2>
+                    <canvas id="topIncidentsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Analysis Section -->
+        <div class="analysis-section">
+            <div class="analysis-header">
+                <h2>🤖 AI Security Analysis</h2>
+                <button id="analyzeBtn" class="analyze-btn">🔍 Analyze with AI</button>
+            </div>
+            <div id="aiAnalysis" class="analysis-content">
+                <p>Click "Analyze with AI" to get intelligent insights about your security incidents.</p>
+            </div>
+        </div>
+
+        <!-- Incidents Table -->
+        <div class="table-section">
+            <div class="table-header">
+                <h2>📋 Incident Details</h2>
+                <button id="showAllBtn" class="show-all-btn" style="display: none;">Show All Details</button>
+            </div>
+            <div class="table-container">
+                <table id="incidentsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Incident #</th>
+                            <th>Incident Title</th>
+                            <th>IOC Type</th>
+                            <th>IOC Value</th>
+                            <th>Reason</th>
+                            <th>Classification</th>
+                            <th>Closed By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="tableInfo" class="table-info">
+                <!-- Info about showing limited results -->
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification">
+            <span id="notificationText"></span>
+            <button id="closeNotification" class="close-btn">&times;</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
